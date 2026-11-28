@@ -20,23 +20,23 @@
     'hero.eyebrow': 'A better future through education & innovation',
     'hero.t1': 'Turn learning into', 'hero.t2': 'a lasting experience', 'hero.t3': '',
     'hero.lead': 'Your professional growth path — through training, events and real-world experience.',
-    'hero.cta1': 'Browse courses', 'hero.cta2': 'Get to know Brandimo',
+    'hero.cta1': 'Explore learning paths', 'hero.cta2': 'Get to know Brandimo',
     'chip.1': 'Project-based learning', 'chip.1s': 'Real skills, not just theory',
     'chip.2': 'Events & experiences', 'chip.2s': 'Gatherings and interaction',
     'chip.3': 'Digital products', 'chip.3s': 'Solutions for real needs',
     'stats.label': 'Brandimo in numbers', 'stats.1': 'Learners', 'stats.2': 'Events & experiences', 'stats.3': 'Learning paths',
     'areas.title': 'From learning to execution', 'areas.sub': "Brandimo's four core areas in one connected journey",
-    'areas.1.t': 'Academy & Bootcamps', 'areas.1.p': 'Skill-based courses and bootcamps with mentoring and industry links.',
-    'areas.2.t': 'Events & Experiences', 'areas.2.p': 'Designing and running conferences, sessions and corporate events.',
-    'areas.3.t': 'Digital Products', 'areas.3.p': 'Platforms and digital solutions that answer real market needs.',
-    'areas.4.t': 'Media & Creativity', 'areas.4.p': 'Podcasts, video and expert content that spread knowledge and experience.',
+    'areas.1.t': 'Academy & Bootcamps', 'areas.1.p': 'Skill-based courses to enter the job market.',
+    'areas.2.t': 'Events & Experiences', 'areas.2.p': 'Sessions, conferences and specialized events.',
+    'areas.3.t': 'Digital Products', 'areas.3.p': 'Practical solutions and platforms for learning and employment.',
+    'areas.4.t': 'Media & Creativity', 'areas.4.p': 'Content, motion and design for education and brands.',
     more: 'View page',
     'courses.title': 'Recommended paths', 'courses.sub': "Brandimo's latest courses and learning paths",
     'courses.all': 'View all courses', 'courses.region': 'Courses',
-    'st.open': 'Registration open', 'st.soon': 'Coming soon',
-    'c1.cat': 'Bootcamp', 'c2.cat': 'Specialized course', 'c3.cat': 'Workshop', 'c4.cat': 'Corporate course', 'c5.cat': 'Specialized course',
-    'c1.t': 'Sample course title 1', 'c2.t': 'Sample course title 2', 'c3.t': 'Sample course title 3', 'c4.t': 'Sample course title 4', 'c5.t': 'Sample course title 5',
-    'c.dur': 'Duration: —', 'c.mode': 'Format: —', 'c.ins': 'Instructor: —', 'c.details': 'Details', 'c.reg': 'Register',
+    'c1.cat': 'Soft skills', 'c2.cat': 'Artificial intelligence', 'c3.cat': 'Product management',
+    'c1.t': 'Professional skills for the job market', 'c2.t': 'Applied AI in business', 'c3.t': 'Complete product management course',
+    'c1.w': '4 weeks', 'c2.w': '6 weeks', 'c3.w': '8 weeks', 'c.online': 'Online',
+    'c1.m': 'Hands-on', 'c2.m': 'Applied', 'c3.m': 'Project-based',
     'news.title': 'Latest news from Brandimo', 'news.sub': 'Announcements, reports and expert articles', 'news.all': 'All news',
     'n.cat1': 'Brandimo news', 'n.cat2': 'Education news', 'n.cat3': 'Event news',
     'n1.t': 'Sample news title 1', 'n2.t': 'Sample news title 2', 'n3.t': 'Sample news title 3',
@@ -143,6 +143,7 @@
 
   /* ---------------- Stat counters (only when a real number is set) ---------------- */
   var nf = new Intl.NumberFormat('fa-IR');
+  var nfEn = new Intl.NumberFormat('en-US');
   $$('[data-count]').forEach(function (el) {
     var target = parseInt(el.dataset.count, 10);
     if (!target) return; // placeholder stays "—" until the CMS provides a value
@@ -151,7 +152,7 @@
       var t0 = performance.now();
       (function tick(t) {
         var p = Math.min((t - t0) / 1200, 1);
-        el.textContent = nf.format(Math.round(target * (1 - Math.pow(1 - p, 3)))) + '+';
+        el.textContent = '+' + (lang === 'fa' ? nf : nfEn).format(Math.round(target * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
     }); obs.observe(el);
