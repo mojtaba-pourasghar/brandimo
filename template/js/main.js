@@ -13,7 +13,7 @@
   var EN = {
     skip: 'Skip to main content',
     'nav.home': 'Home', 'nav.academy': 'Academy', 'nav.events': 'Events', 'nav.services': 'Services',
-    'nav.products': 'Products', 'nav.media': 'Media & Podcast', 'nav.about': 'About us',
+    'nav.products': 'Products', 'nav.media': 'Media & Podcast', 'nav.about': 'About us', 'nav.login': 'Log in', 'nav.cta': 'Start learning',
     'aria.search': 'Search', 'aria.lang': 'Change language', 'aria.theme': 'Toggle light / dark mode',
     'aria.menu': 'Menu', 'aria.close': 'Close', 'aria.prev': 'Previous', 'aria.next': 'Next',
     'search.ph': 'Search courses, events, services…',
@@ -142,8 +142,7 @@
   } else { items.forEach(function (i) { i.classList.add('is-in'); }); }
 
   /* ---------------- Stat counters (only when a real number is set) ---------------- */
-  var nf = new Intl.NumberFormat('fa-IR');
-  var nfEn = new Intl.NumberFormat('en-US');
+  var fmt = function (n) { var s = String(n); return lang === 'fa' ? s.replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) : s; };
   $$('[data-count]').forEach(function (el) {
     var target = parseInt(el.dataset.count, 10);
     if (!target) return; // placeholder stays "—" until the CMS provides a value
@@ -152,7 +151,7 @@
       var t0 = performance.now();
       (function tick(t) {
         var p = Math.min((t - t0) / 1200, 1);
-        el.textContent = '+' + (lang === 'fa' ? nf : nfEn).format(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        el.textContent = '+' + fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
     }); obs.observe(el);
