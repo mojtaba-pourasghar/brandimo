@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-home>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Vazirmatn:wght@400;500;700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
   <script>
     /* Set theme before paint to avoid a flash */
     (function () {
@@ -74,6 +75,42 @@
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11l5.500 2L10 19l3-4 4.500 3.500L21 4Z"/><path d="m8.500 13 8-6"/></symbol>
   <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2"/><path d="M9 15 6 12c1-3 4-8 12-9-1 8-6 11-9 12Z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="m8 2 4 4 4-4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.6-1-2.7 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 17v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a8.5 8.5 0 0 1 0 13"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2L15 11l-2 1.5a2 2 0 0 1-2.5-3L13 7.5a3 3 0 0 1 3.5-.3l1 .6L21 7v8l-2 1"/><path d="M3 7v8l5.5 5a1.4 1.4 0 0 0 2-2"/><path d="m3 7 3.5 1 3-1.5"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5L4 5Z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 8H5v5h4v-1a4 4 0 0 1-4 4M19 8h-4v5h4v-1a4 4 0 0 1-4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11M14 4v3M18.5 5.5l-2 2M20 10h-3M9 4l.5 1.5L11 6l-1.5.5L9 8l-.5-1.5L7 6l1.5-.5L9 4Z"/></symbol>
 </svg>
 
 <a class="skip-link" href="#main" data-i18n="skip">پرش به محتوای اصلی</a>
@@ -90,12 +127,12 @@
       <span class="nav-glow" aria-hidden="true"></span>
       <ul>
         <li><a href="index.html" aria-current="page" data-i18n="nav.home">صفحه اصلی</a></li>
-        <li><a href="academy.html" data-i18n="nav.academy">آکادمی</a></li>
-        <li><a href="events.html" data-i18n="nav.events">رویداد</a></li>
-        <li><a href="services.html" data-i18n="nav.services">خدمات</a></li>
+        <li class="has-sub"><a href="academy.html" data-i18n="nav.academy">آکادمی</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-academy" aria-label="نمایش زیرمنو" data-i18n-aria="aria.sub"><svg class="icon" aria-hidden="true"><use href="#i-chev-d"/></svg></button><div class="sub" id="sub-academy"><a href="academy.html"><svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg><span data-i18n="sub.academy">معرفی آکادمی</span></a><a href="courses.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="sub.courses">دوره‌ها</span></a><a href="bootcamps.html"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg><span data-i18n="sub.bootcamps">بوت‌کمپ‌ها</span></a></div></li>
+        <li class="has-sub"><a href="events.html" data-i18n="nav.events">رویداد</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-events" aria-label="نمایش زیرمنو" data-i18n-aria="aria.sub"><svg class="icon" aria-hidden="true"><use href="#i-chev-d"/></svg></button><div class="sub" id="sub-events"><a href="events.html"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="sub.events">همهٔ رویدادها</span></a><a href="events.html?status=upcoming#list"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="sub.upcoming">رویدادهای پیش رو</span></a><a href="events.html?status=past#list"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n="sub.past">آرشیو رویدادها</span></a></div></li>
+        <li class="has-sub"><a href="services.html" data-i18n="nav.services">خدمات</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-services" aria-label="نمایش زیرمنو" data-i18n-aria="aria.sub"><svg class="icon" aria-hidden="true"><use href="#i-chev-d"/></svg></button><div class="sub" id="sub-services"><a href="services.html"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="sub.services">همهٔ خدمات</span></a><a href="program-production.html"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg><span data-i18n="sub.program">تولید برنامه</span></a><a href="software.html"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="sub.software">توسعهٔ نرم‌افزار</span></a><a href="content-production.html"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="sub.content">تولید محتوا و رسانه</span></a><a href="graphic-design.html"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span data-i18n="sub.design">طراحی گرافیک</span></a><a href="video-motion.html"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg><span data-i18n="sub.video">ویدئو، تیزر و موشن</span></a></div></li>
         <li><a href="products.html" data-i18n="nav.products">محصولات</a></li>
-        <li><a href="media.html" data-i18n="nav.media">رسانه و پادکست</a></li>
-        <li><a href="about.html" data-i18n="nav.about">درباره ما</a></li>
+        <li class="has-sub"><a href="media.html" data-i18n="nav.media">رسانه و پادکست</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-media" aria-label="نمایش زیرمنو" data-i18n-aria="aria.sub"><svg class="icon" aria-hidden="true"><use href="#i-chev-d"/></svg></button><div class="sub" id="sub-media"><a href="media.html"><svg class="icon" aria-hidden="true"><use href="#i-playsq"/></svg><span data-i18n="sub.media">مرکز رسانه</span></a><a href="podcast.html"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><span data-i18n="sub.podcast">پادکست</span></a><a href="news.html"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg><span data-i18n="sub.news">اخبار و اطلاعیه‌ها</span></a></div></li>
+        <li class="has-sub"><a href="about.html" data-i18n="nav.about">درباره ما</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-about" aria-label="نمایش زیرمنو" data-i18n-aria="aria.sub"><svg class="icon" aria-hidden="true"><use href="#i-chev-d"/></svg></button><div class="sub" id="sub-about"><a href="about.html"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span data-i18n="sub.about">دربارهٔ برندیمو</span></a><a href="projects.html"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n="sub.projects">پروژه‌ها و تجربه‌ها</span></a><a href="collaborate.html"><svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg><span data-i18n="sub.collab">همکاری با برندیمو</span></a><a href="contact.html"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="sub.contact">تماس با ما</span></a></div></li>
       </ul>
     </nav>
 
@@ -231,9 +268,9 @@
       <!-- Sample cards — the real list is managed from the CMS -->
       <div class="slider reveal" id="slider" tabindex="0" role="region" aria-label="دوره‌ها" data-i18n-aria="courses.region">
         <article class="course">
-          <a class="course-cover" href="course.html" aria-label="مهارت‌های حرفه‌ای برای بازار کار"><img src="assets/img/cover-skills.webp" alt="" loading="lazy" width="720" height="195"><span class="tag t-o" data-i18n="c1.cat">مهارت‌های نرم</span></a>
+          <a class="course-cover" href="course-professional-skills.html" aria-label="مهارت‌های حرفه‌ای برای بازار کار"><img src="assets/img/cover-skills.webp" alt="" loading="lazy" width="720" height="195"><span class="tag t-o" data-i18n="c1.cat">مهارت‌های نرم</span></a>
           <div class="course-body">
-            <h3><a href="course.html" data-i18n="c1.t">مهارت‌های حرفه‌ای برای بازار کار</a></h3>
+            <h3><a href="course-professional-skills.html" data-i18n="c1.t">مهارت‌های حرفه‌ای برای بازار کار</a></h3>
             <ul class="course-meta">
               <li><svg class="icon"><use href="#i-cal"/></svg><span data-i18n="c1.w">۴ هفته</span></li>
               <li><svg class="icon"><use href="#i-monitor"/></svg><span data-i18n="c.online">آنلاین</span></li>
@@ -242,9 +279,9 @@
           </div>
         </article>
         <article class="course">
-          <a class="course-cover" href="course.html" aria-label="کاربرد هوش مصنوعی در کسب‌وکار"><img src="assets/img/cover-ai.webp" alt="" loading="lazy" width="720" height="195"><span class="tag t-b" data-i18n="c2.cat">هوش مصنوعی</span></a>
+          <a class="course-cover" href="course-applied-ai.html" aria-label="کاربرد هوش مصنوعی در کسب‌وکار"><img src="assets/img/cover-ai.webp" alt="" loading="lazy" width="720" height="195"><span class="tag t-b" data-i18n="c2.cat">هوش مصنوعی</span></a>
           <div class="course-body">
-            <h3><a href="course.html" data-i18n="c2.t">کاربرد هوش مصنوعی در کسب‌وکار</a></h3>
+            <h3><a href="course-applied-ai.html" data-i18n="c2.t">کاربرد هوش مصنوعی در کسب‌وکار</a></h3>
             <ul class="course-meta">
               <li><svg class="icon"><use href="#i-cal"/></svg><span data-i18n="c2.w">۶ هفته</span></li>
               <li><svg class="icon"><use href="#i-monitor"/></svg><span data-i18n="c.online">آنلاین</span></li>
@@ -253,9 +290,9 @@
           </div>
         </article>
         <article class="course">
-          <a class="course-cover" href="course.html" aria-label="دوره جامع مدیریت محصول"><img src="assets/img/cover-product.webp" alt="" loading="lazy" width="720" height="195"><span class="tag t-o" data-i18n="c3.cat">مدیریت محصول</span></a>
+          <a class="course-cover" href="course-product-management.html" aria-label="دوره جامع مدیریت محصول"><img src="assets/img/cover-product.webp" alt="" loading="lazy" width="720" height="195"><span class="tag t-o" data-i18n="c3.cat">مدیریت محصول</span></a>
           <div class="course-body">
-            <h3><a href="course.html" data-i18n="c3.t">دوره جامع مدیریت محصول</a></h3>
+            <h3><a href="course-product-management.html" data-i18n="c3.t">دوره جامع مدیریت محصول</a></h3>
             <ul class="course-meta">
               <li><svg class="icon"><use href="#i-cal"/></svg><span data-i18n="c3.w">۸ هفته</span></li>
               <li><svg class="icon"><use href="#i-monitor"/></svg><span data-i18n="c.online">آنلاین</span></li>
@@ -283,7 +320,7 @@
           <div class="post-cover cv-2"><svg class="icon"><use href="#i-news"/></svg></div>
           <div class="post-body">
             <div class="post-meta"><b data-i18n="n.cat1">اخبار برندیمو</b><time datetime="2026-01-01">—</time></div>
-            <h3><a href="news-detail.html" data-i18n="n1.t">عنوان خبر نمونه ۱</a></h3>
+            <h3><a href="news-1.html" data-i18n="n1.t">عنوان خبر نمونه ۱</a></h3>
             <p data-i18n="n.p">خلاصهٔ کوتاه خبر در این بخش نمایش داده می‌شود و از پنل مدیریت قابل ویرایش است.</p>
           </div>
         </article>
@@ -291,7 +328,7 @@
           <div class="post-cover cv-1"><svg class="icon"><use href="#i-grad"/></svg></div>
           <div class="post-body">
             <div class="post-meta"><b data-i18n="n.cat2">اخبار آموزشی</b><time datetime="2026-01-01">—</time></div>
-            <h3><a href="news-detail.html" data-i18n="n2.t">عنوان خبر نمونه ۲</a></h3>
+            <h3><a href="news-2.html" data-i18n="n2.t">عنوان خبر نمونه ۲</a></h3>
             <p data-i18n="n.p">خلاصهٔ کوتاه خبر در این بخش نمایش داده می‌شود و از پنل مدیریت قابل ویرایش است.</p>
           </div>
         </article>
@@ -299,7 +336,7 @@
           <div class="post-cover cv-3"><svg class="icon"><use href="#i-cal"/></svg></div>
           <div class="post-body">
             <div class="post-meta"><b data-i18n="n.cat3">اخبار رویدادها</b><time datetime="2026-01-01">—</time></div>
-            <h3><a href="news-detail.html" data-i18n="n3.t">عنوان خبر نمونه ۳</a></h3>
+            <h3><a href="news-3.html" data-i18n="n3.t">عنوان خبر نمونه ۳</a></h3>
             <p data-i18n="n.p">خلاصهٔ کوتاه خبر در این بخش نمایش داده می‌شود و از پنل مدیریت قابل ویرایش است.</p>
           </div>
         </article>
@@ -319,23 +356,23 @@
       <!-- Placeholder tiles: swap with real logos (<a><img></a>) from the CMS -->
       <div class="partners-wrap reveal">
         <div class="partners-track">
-          <a class="partner" href="#"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
-          <a class="partner" href="#"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
+          <a class="partner" href="collaborate.html"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
           <!-- duplicate set for seamless loop -->
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
-          <a class="partner" href="#" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-building"/></svg><span data-i18n="p.1">شرکت همکار</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-grad"/></svg><span data-i18n="p.2">دانشگاه همکار</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="p.3">مرکز علمی</span></a>
+          <a class="partner" href="collaborate.html" aria-hidden="true" tabindex="-1"><svg class="icon"><use href="#i-users"/></svg><span data-i18n="p.4">شریک تجاری</span></a>
         </div>
       </div>
     </div>
@@ -366,24 +403,25 @@
       <div>
         <h4 data-i18n="f.services">خدمات</h4>
         <ul>
-          <li><a href="services.html#dev" data-i18n="f.s1">برنامه‌نویسی</a></li>
-          <li><a href="services.html#content" data-i18n="f.s2">تولید محتوا</a></li>
-          <li><a href="services.html#design" data-i18n="f.s3">طراحی گرافیک</a></li>
+          <li><a href="software.html" data-i18n="f.s1">برنامه‌نویسی</a></li>
+          <li><a href="content-production.html" data-i18n="f.s2">تولید محتوا</a></li>
+          <li><a href="graphic-design.html" data-i18n="f.s3">طراحی گرافیک</a></li>
           <li><a href="products.html" data-i18n="f.s4">راهکارهای دیجیتال</a></li>
         </ul>
       </div>
       <div>
         <h4 data-i18n="f.contact">ارتباط با ما</h4>
+        <!-- Verified phone / e-mail / address go here (see CONTENT-REQUIREMENTS.md) -->
         <ul class="contact">
-          <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:" data-i18n="f.phone">شماره تماس</a></li>
-          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:" data-i18n="f.mail">ایمیل</a></li>
+          <li><svg class="icon"><use href="#i-phone"/></svg><a href="contact.html" data-i18n="f.phone">شماره تماس</a></li>
+          <li><svg class="icon"><use href="#i-mail"/></svg><a href="contact.html" data-i18n="f.mail">ایمیل</a></li>
           <li><svg class="icon"><use href="#i-pin"/></svg><span data-i18n="f.addr">آدرس</span></li>
         </ul>
         <div class="socials">
-          <a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
-          <a href="#" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
+          <a href="contact.html#social" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+          <a href="contact.html#social" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+          <a href="contact.html#social" aria-label="Telegram"><svg class="icon"><use href="#i-telegram"/></svg></a>
+          <a href="contact.html#social" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
         </div>
       </div>
     </div>
@@ -410,5 +448,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

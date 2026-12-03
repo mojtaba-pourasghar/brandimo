@@ -1,4 +1,4 @@
-/* Brandimo — Home page behaviour (vanilla JS, no dependencies) */
+/* Brandimo — shared site behaviour: i18n, theme, header, nav, search overlay (+ homepage widgets). Vanilla JS. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -49,7 +49,14 @@
     'nl.t': 'Brandimo newsletter', 'nl.p': 'Stay up to date with new courses and events.', 'nl.label': 'Email', 'nl.ph': 'Email', 'nl.btn': 'Subscribe',
     'f.terms': 'Terms & conditions', 'f.privacy': 'Privacy policy', 'f.copy': '© Brandimo. All rights reserved.',
     'msg.ok': 'Thank you! You are subscribed.', 'msg.err': 'Please enter a valid email address.',
-    title: 'Brandimo | A better future through education & innovation'
+    title: 'Brandimo | A better future through education & innovation',
+    'sub.courses': 'Courses', 'sub.bootcamps': 'Bootcamps', 'sub.academy': 'Academy overview',
+    'sub.events': 'All events', 'sub.upcoming': 'Upcoming events', 'sub.past': 'Event archive',
+    'sub.services': 'All services', 'sub.program': 'Program production', 'sub.software': 'Software development',
+    'sub.content': 'Content & media production', 'sub.design': 'Graphic design', 'sub.video': 'Video, teaser & motion',
+    'sub.products': 'Digital products', 'sub.media': 'Media hub', 'sub.podcast': 'Podcast', 'sub.news': 'News & announcements',
+    'sub.about': 'About Brandimo', 'sub.projects': 'Projects & experiences', 'sub.collab': 'Work with us', 'sub.contact': 'Contact us',
+    'aria.sub': 'Show sub-menu', 'f.more': 'More', 'f.search': 'Search', 'f.collab': 'Work with Brandimo', 'f.projects': 'Projects'
   };
   var FA_MSG = { 'msg.ok': 'ممنون! عضویت شما ثبت شد.', 'msg.err': 'لطفاً یک ایمیل معتبر وارد کنید.' };
 
@@ -66,12 +73,13 @@
     nodes.forEach(function (n) { n.textContent = l === 'fa' ? faText.get(n) : (EN[n.dataset.i18n] !== undefined ? EN[n.dataset.i18n] : faText.get(n)); });
     aria.forEach(function (n) { n.setAttribute('aria-label', l === 'fa' ? faAria.get(n) : (EN[n.dataset.i18nAria] || faAria.get(n))); });
     phs.forEach(function (n) { n.setAttribute('placeholder', l === 'fa' ? faPh.get(n) : (EN[n.dataset.i18nPh] || faPh.get(n))); });
-    document.title = l === 'fa' ? faTitle : EN.title;
+    document.title = l === 'fa' || !root.hasAttribute('data-home') ? faTitle : EN.title;
     $('#langLabel').textContent = l === 'fa' ? 'EN' : 'FA';
     store.set('bm-lang', l);
     var fwd = l === 'fa' ? '#i-chev-l' : '#i-chev-r', back = l === 'fa' ? '#i-chev-r' : '#i-chev-l';
-    $$('.icon-chev use, .icon-fwd use').forEach(function (u) { u.setAttribute('href', fwd); });
-    $$('.icon-back use').forEach(function (u) { u.setAttribute('href', back); });
+    var faOnly = function (u) { return u.closest('[data-fa-only]'); };
+    $$('.icon-chev use, .icon-fwd use').forEach(function (u) { u.setAttribute('href', faOnly(u) ? '#i-chev-l' : fwd); });
+    $$('.icon-back use').forEach(function (u) { u.setAttribute('href', faOnly(u) ? '#i-chev-r' : back); });
     if (typeof refreshGlow === 'function') requestAnimationFrame(refreshGlow);
   }
   $('#langBtn').addEventListener('click', function () { setLang(lang === 'fa' ? 'en' : 'fa'); });
@@ -101,7 +109,7 @@
   window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); refreshGlow(); });
 
   /* ---------------- Nav liquid-glass highlight ---------------- */
-  var glow = $('.nav-glow'), navList = $('.nav ul'), curLink = $('.nav a[aria-current="page"]');
+  var glow = $('.nav-glow'), navList = $('.nav > ul'), curLink = $('.nav > ul > li > a[aria-current]');
   var desktopMq = window.matchMedia('(min-width: 961px)');
   function moveGlow(a, instant) {
     if (!glow) return;
@@ -117,7 +125,7 @@
   }
   function refreshGlow() { if (glow) moveGlow(curLink, true); }
   if (glow && navList) {
-    $$('a', navList).forEach(function (a) {
+    $$('.nav > ul > li > a').forEach(function (a) {
       a.addEventListener('mouseenter', function () { moveGlow(a); });
       a.addEventListener('focus', function () { moveGlow(a); });
     });
@@ -149,6 +157,7 @@
 
   /* ---------------- Courses slider ---------------- */
   var slider = $('#slider'), prev = $('#sPrev'), next = $('#sNext');
+  if (slider && prev && next) {
   function step() { var c = $('.course', slider); return c ? c.getBoundingClientRect().width + 20 : 300; }
   function dirSign() { return root.dir === 'rtl' ? -1 : 1; }
   function updateArrows() {
@@ -164,6 +173,7 @@
     if (e.key === 'ArrowRight') slider.scrollBy({ left: step(), behavior: 'smooth' });
   });
   window.addEventListener('resize', updateArrows); updateArrows();
+  }
 
   /* ---------------- Reveal on scroll ---------------- */
   var items = $$('.reveal');
@@ -192,7 +202,7 @@
 
   /* ---------------- Newsletter form ---------------- */
   var form = $('#nlForm'), msg = $('#nlMsg'), email = $('#nlEmail');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
     msg.className = 'msg' + (ok ? '' : ' err');
