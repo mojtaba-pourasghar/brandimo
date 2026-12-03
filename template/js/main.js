@@ -69,6 +69,9 @@
     document.title = l === 'fa' ? faTitle : EN.title;
     $('#langLabel').textContent = l === 'fa' ? 'EN' : 'FA';
     store.set('bm-lang', l);
+    var fwd = l === 'fa' ? '#i-chev-l' : '#i-chev-r', back = l === 'fa' ? '#i-chev-r' : '#i-chev-l';
+    $$('.icon-chev use, .icon-fwd use').forEach(function (u) { u.setAttribute('href', fwd); });
+    $$('.icon-back use').forEach(function (u) { u.setAttribute('href', back); });
     if (typeof refreshGlow === 'function') requestAnimationFrame(refreshGlow);
   }
   $('#langBtn').addEventListener('click', function () { setLang(lang === 'fa' ? 'en' : 'fa'); });
@@ -152,7 +155,7 @@
     var max = slider.scrollWidth - slider.clientWidth - 2, pos = Math.abs(slider.scrollLeft);
     prev.disabled = pos <= 2; next.disabled = pos >= max;
   }
-  // prev/next buttons are laid out LTR (left = previous visually); map to scroll direction
+  // prev/next follow document direction; in RTL "next" reveals content to the left
   prev.addEventListener('click', function () { slider.scrollBy({ left: -step() * (root.dir === 'rtl' ? -1 : 1), behavior: 'smooth' }); });
   next.addEventListener('click', function () { slider.scrollBy({ left: step() * (root.dir === 'rtl' ? -1 : 1), behavior: 'smooth' }); });
   slider.addEventListener('scroll', updateArrows, { passive: true });

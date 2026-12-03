@@ -133,7 +133,9 @@ ul { list-style: none; }
 
 /* Chevron-right: the only directional icon used on the site */
 .icon-chev { width: 1em; height: 1em; stroke-width: 2.2; transition: transform .25s var(--ease); }
+/* Forward chevron follows reading direction: "<" in RTL, ">" in LTR (href swapped in main.js) */
 a:hover > .icon-chev, a:focus-visible > .icon-chev { transform: translateX(2px); }
+[dir="rtl"] a:hover > .icon-chev, [dir="rtl"] a:focus-visible > .icon-chev { transform: translateX(-2px); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -305,13 +307,13 @@ a:hover > .icon-chev, a:focus-visible > .icon-chev { transform: translateX(2px);
 /* Areas */
 .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .area {
-  position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "ic ic" "t t" "p go"; gap: var(--card-gap) 12px;
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto 1fr; grid-template-areas: "ic t t" "p p go"; gap: calc(var(--card-gap) + 4px) 12px;
   padding: var(--card-pad); min-height: 164px;
 }
-.area .ic { grid-area: ic; color: var(--blue-600); width: 32px; height: 32px; }
+.area .ic { grid-area: ic; align-self: center; color: var(--blue-600); width: 32px; height: 32px; }
 :root[data-theme="dark"] .area .ic { color: var(--blue); }
 .area .ic .icon { width: 32px; height: 32px; stroke-width: 1.5; }
-.area h3 { grid-area: t; font-size: 18px; font-weight: 800; line-height: 1.5; }
+.area h3 { grid-area: t; align-self: center; font-size: 18px; font-weight: 800; line-height: 1.5; }
 .area p { grid-area: p; font-size: 14px; line-height: 1.8; color: var(--text-2); align-self: end; }
 .area .go {
   grid-area: go; align-self: end; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
@@ -321,6 +323,7 @@ a:hover > .icon-chev, a:focus-visible > .icon-chev { transform: translateX(2px);
 .area .go .icon { width: 15px; height: 15px; }
 .area:hover .go { background: var(--blue-600); border-color: var(--blue-600); color: #fff; }
 .area:hover .go .icon-chev { transform: translateX(2px); }
+[dir="rtl"] .area:hover .go .icon-chev { transform: translateX(-2px); }
 
 /* Courses slider */
 .pill-link {
@@ -484,10 +487,11 @@ a:hover > .icon-chev, a:focus-visible > .icon-chev { transform: translateX(2px);
   .section-head.center { align-items: center; }
   .areas { grid-template-columns: 1fr 1fr; gap: 12px; }
   .area { min-height: 168px; --card-pad: 16px; }
-  .area { grid-template-areas: "ic go" "t t" "p p"; }
-  .area .go { align-self: start; justify-self: start; }
-  .area h3 { font-size: 16px; }
-  .area p { font-size: 13px; }
+  .area { grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "ic t" "p p" "go go"; gap: 10px 8px; }
+  .area .ic, .area .ic .icon { width: 26px; height: 26px; }
+  .area .go { width: 28px; height: 28px; justify-self: end; }
+  .area h3 { font-size: 15px; line-height: 1.45; }
+  .area p { font-size: 13px; align-self: start; }
   .course { flex-basis: 82%; min-width: 0; }
   .slider { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
   .news-grid { grid-template-columns: 1fr; }
