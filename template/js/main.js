@@ -69,6 +69,7 @@
     document.title = l === 'fa' ? faTitle : EN.title;
     $('#langLabel').textContent = l === 'fa' ? 'EN' : 'FA';
     store.set('bm-lang', l);
+    if (typeof refreshGlow === 'function') requestAnimationFrame(refreshGlow);
   }
   $('#langBtn').addEventListener('click', function () { setLang(lang === 'fa' ? 'en' : 'fa'); });
   if (store.get('bm-lang') === 'en') setLang('en');
@@ -94,7 +95,36 @@
   }
   menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
   $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-  window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); refreshGlow(); });
+
+  /* ---------------- Nav liquid-glass highlight ---------------- */
+  var glow = $('.nav-glow'), navList = $('.nav ul'), curLink = $('.nav a[aria-current="page"]');
+  var desktopMq = window.matchMedia('(min-width: 961px)');
+  function moveGlow(a, instant) {
+    if (!glow) return;
+    if (!a || !desktopMq.matches) { glow.classList.remove('is-on'); return; }
+    var nr = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (instant) glow.style.transition = 'none';
+    glow.style.setProperty('--gx', (r.left - nr.left) + 'px');
+    glow.style.setProperty('--gy', (r.top - nr.top) + 'px');
+    glow.style.setProperty('--gw', r.width + 'px');
+    glow.style.setProperty('--gh', r.height + 'px');
+    glow.classList.add('is-on');
+    if (instant) { void glow.offsetWidth; glow.style.transition = ''; }
+  }
+  function refreshGlow() { if (glow) moveGlow(curLink, true); }
+  if (glow && navList) {
+    $$('a', navList).forEach(function (a) {
+      a.addEventListener('mouseenter', function () { moveGlow(a); });
+      a.addEventListener('focus', function () { moveGlow(a); });
+    });
+    navList.addEventListener('mouseleave', function () { moveGlow(curLink); });
+    navList.addEventListener('focusout', function (e) { if (!navList.contains(e.relatedTarget)) moveGlow(curLink); });
+    window.addEventListener('resize', refreshGlow);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshGlow);
+    window.addEventListener('load', refreshGlow);
+    refreshGlow();
+  }
 
   /* ---------------- Search overlay ---------------- */
   var so = $('#searchOverlay'), si = $('#searchInput'), lastFocus;
